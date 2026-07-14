@@ -1,0 +1,557 @@
+:root {
+  /* Color tokens — a bookkeeper's ledger, not a fintech dashboard template. */
+  --bg: #0f1512;
+  --surface: #161f1a;
+  --surface-raised: #1c2721;
+  --line: #2a362e;
+  --line-soft: #212c26;
+  --ink: #ece6d8;
+  --ink-muted: #94a396;
+  --ink-faint: #5f6f64;
+  --gold: #c9a227;
+  --gold-soft: #8a7326;
+  --rose: #c1543c;
+  --rose-soft: #8a4433;
+  --focus: #7fb8a3;
+
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 3px;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f3efe3;
+  --surface: #fbf9f2;
+  --surface-raised: #ffffff;
+  --line: #d8d0ba;
+  --line-soft: #e6e0cd;
+  --ink: #22271f;
+  --ink-muted: #5c6455;
+  --ink-faint: #8b9280;
+  --gold: #9c7c15;
+  --gold-soft: #b99a2c;
+  --rose: #a83f28;
+  --rose-soft: #c15a41;
+  --focus: #3f7a63;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--line-soft) 28px
+  );
+  background-attachment: local;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* ---------- Header / ledger tape ---------- */
+
+.ledger-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.ledger-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.ledger-title .eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+
+/* ---------- Ledger tape (summary strip) ---------- */
+
+.ledger-tape {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.tape-cell {
+  padding: 16px 20px;
+  border-right: 1px solid var(--line);
+}
+
+.tape-cell:last-child {
+  border-right: none;
+}
+
+.tape-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.tape-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tape-value.income {
+  color: var(--gold);
+}
+
+.tape-value.expense {
+  color: var(--rose);
+}
+
+@media (max-width: 640px) {
+  .ledger-tape {
+    grid-template-columns: 1fr;
+  }
+  .tape-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .tape-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  margin: 0 0 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-title .count {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Form ---------- */
+
+.txn-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 760px) {
+  .txn-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field.wide {
+  grid-column: span 2;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.field input,
+.field select {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 9px 10px;
+  font-size: 14px;
+  font-family: var(--font-body);
+}
+
+.field input[name="amount"] {
+  font-family: var(--font-mono);
+}
+
+.type-toggle {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.type-toggle button {
+  flex: 1;
+  border: none;
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  padding: 9px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.type-toggle button.active[data-type="income"] {
+  background: color-mix(in srgb, var(--gold) 18%, var(--surface-raised));
+  color: var(--gold);
+}
+
+.type-toggle button.active[data-type="expense"] {
+  background: color-mix(in srgb, var(--rose) 18%, var(--surface-raised));
+  color: var(--rose);
+}
+
+.suggestion-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--focus);
+  margin-top: 4px;
+  min-height: 14px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--ink-faint);
+}
+
+.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1607;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-faint);
+}
+
+.btn-ghost:hover {
+  color: var(--rose);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Duplicate banner ---------- */
+
+.duplicate-banner {
+  border: 1px solid var(--rose-soft);
+  background: color-mix(in srgb, var(--rose) 12%, var(--surface));
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Filters ---------- */
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filters-row input,
+.filters-row select {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+/* ---------- Transaction table ---------- */
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger-table thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--line);
+  padding: 0 10px 10px;
+  font-weight: 500;
+}
+
+.ledger-table thead th.num {
+  text-align: right;
+}
+
+.ledger-table tbody tr {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ledger-table tbody tr:hover {
+  background: var(--surface-raised);
+}
+
+.ledger-table td {
+  padding: 10px;
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+.ledger-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-table td.num.income {
+  color: var(--gold);
+}
+
+.ledger-table td.num.expense {
+  color: var(--rose);
+}
+
+.category-pill {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.ledger-table tbody tr:hover .row-actions {
+  opacity: 1;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-faint);
+  border-radius: var(--radius);
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  color: var(--rose);
+  border-color: var(--rose-soft);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Toasts ---------- */
+
+.toast-stack {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+}
+
+.toast {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.toast.error {
+  border-color: var(--rose-soft);
+}
+
+.toast button {
+  background: none;
+  border: none;
+  color: var(--focus);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.validation-errors {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--rose);
+  margin-top: 6px;
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-top: 32px;
+}
